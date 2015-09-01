@@ -6,7 +6,7 @@ Both frameworks gathered a tremendous community since 2007. For some, these fram
 
 Fortunately for the progress of the humanity, the development landscape has been changing rapidly. Year 2013 marks the initial release of **React**, one of the most promising modern view-rendering frameworks.
 
-React is by no means comparable to Ext JS/Sencha Touch. It lacks the UI controls, event management, the extensive class system, and perhaps even the opinionated MVC/MVVC pattern (out of the box). After all, React would account for the View of the MVC or MVVC, right? Not exactly, but we'll get there. 
+React is by no means comparable to Ext JS/Sencha Touch. It lacks the UI controls, event management, the extensive class system, and perhaps even the opinionated MVC/MVVM pattern (out of the box). After all, React would account for the View of the MVC/MVVM/MVVC, right? Not exactly, but we'll get there. 
 
 How does React stack against Ext JS then? 
 
