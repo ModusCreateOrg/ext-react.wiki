@@ -120,19 +120,19 @@ While Ext JS has a lot of the common operations with DOM planned out right insid
 import React, { Component } from 'react';
 
 class HelloUser extends Component {
-   static defaultProps = {
-    	user: 'John'
-  	};
-  
-	render() {
-		const { user } = this.props;
-		const msgStyle = {
-			border: '1px solid red'
-		};
-		return (
-			<div className="greeting" style={msgStyle}>Hello {user}!</div>
-		);
-	}
+  static defaultProps = {
+    user: 'John'
+  }
+
+  render() {
+    const { user } = this.props;
+    const msgStyle = {
+      border: '1px solid red'
+    };
+    return (
+      <div className="greeting" style={msgStyle}>Hello {user}!</div>
+    );
+  }
 }
 ```
 
@@ -164,23 +164,23 @@ The following update will do nothing but introduce property validation.
 import React, { Component, PropTypes } from 'react';
 
 class HelloUser extends Component {
-	static propTypes = {
-      user: PropTypes.string
-    };
+  static propTypes = {
+    user: PropTypes.string
+  }
 
-   static defaultProps = {
-    	user: 'John'
-  	};
-  
-	render() {
-		const { user } = this.props;
-		const msgStyle = {
-			border: '1px solid red'
-		};
-		return (
-			<div className="greeting" style={msgStyle}>Hello {user}!</div>
-		);
-	}
+  static defaultProps = {
+    user: 'John'
+  }
+
+  render() {
+    const { user } = this.props;
+    const msgStyle = {
+      border: '1px solid red'
+    };
+    return (
+        <div className="greeting" style={msgStyle}>Hello {user}!</div>
+    );
+  }
 }
 ```
 
