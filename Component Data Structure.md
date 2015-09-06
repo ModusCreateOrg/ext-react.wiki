@@ -52,7 +52,7 @@ Sometimes we will have a larger number of parameters to send to a component. Sur
 ```javascript
 const props = {
   name: 'John Smith',
-  email: 'anonymous@smithyjohn.com`,
+  email: 'anonymous@smithyjohn.com',
   twitter: '@MyParentsWereCreative',
   onClick: e => console.log(e)
 };
