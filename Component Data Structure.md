@@ -1,8 +1,21 @@
+# Component Data Structure
+
+We can hardly create a useful application without having data manipulate user interfaces. Data is instrumental to rendering functional React components. As such it comes in multiple shapes and flavors, all of which we will take a good look at in this hands-on tutorial.
+
+Make sure to clone the [sample repo](https://github.com/ModusCreateOrg/ext-react). Even though most of the content below is simple to follow, it will be much easier to understand if you play with the newly learned features.
+
+The [List example](https://github.com/ModusCreateOrg/ext-react/tree/master/app/examples/component-data-models/10-list) is particularly useful as it encapsulates this entire article. Without further ado, I present you the...
+
+
+## Three Data Models
+
 React components know of three models of data: 
 
-* Properties (`props`) for data input
-* State for managing component updates
-* Context for sharing state with nested (child) components
+* **Properties** for data input
+* **State** for managing component updates
+* **Context** for sharing state with nested (child) components
+
+Each of the three types is special and has it's own rules. 
 
 ## Properties
 Properties are a way to retrieve state data directly from the parent component. Containers pass properties with respective values to a child component directly from parent's `render()` function as a way of initial configuration. 
@@ -87,11 +100,12 @@ class CustomComponent extends Component {
 }
 ```
 
-Properties become members of `this.props` object that we can easily access when defining the class. Here we decided to simply output `name` from `this.props` inside the `render()` method.  
+Properties become members of `this.props`, a Plain Old JavaScript Object (_POJO_) that we can easily access when defining the class. Here we decided to simply output `name` from `this.props` inside the `render()` method.  
 
-| `this.props` is a *POJO* |
 ----
-*POJO: Plain Old JavaScript Object
+>
+> As of React 0.14 RC1, `this.props` object is made immutable for the component that owns it. You should never change the values of a property from within the component itself. Parent components can normally modify properties as needed. 
+____
 
 While it's logically ok to bluntly assign whatever properties to a component, it's a good practice to take an extra minute to define expected properties. `React.Component` superclass is equipped with a _static_ property named `propTypes`. It's an object that we use to list all expected properties. 
 
@@ -247,19 +261,64 @@ this.setState({
 });
 ```
 
-In contrast, simply pushing Peugeot to the list won't be registered.
+In contrast, pushing Peugeot to the list won't be registered. 
 
 ```javascript
 // Component will never know the state was updated
 this.dataToFilter.push('Peugeot');
 ```
 
+We stormed through state like champs. I know it wasn't mentally challenging, but I hope you'll remember a couple of important points:
 
+* Components use state to manage UI updates internally
+* Properties should not be copied to state
+
+With this we can say that we own all the tools to manage the UI of our data driven apps. 
 
 
 ## Context
-Context is a way to advertise data to child components, no matter how deep in the hierarchy. 
+Context is a way to make data transparent to child components, no matter how deep in the hierarchy. While it sounds similar to properties, context behaves differently in the following ways:
+
+* Changes in context will not trigger component update
+* Components that want to gain access to context need to explicitly specify the needed pieces of data
+* Context is updated only when a child component requests for a value
 
 | Updating context will not trigger component update. |
 ----
+
+ The key is allowing _access_ to data (_pull_) versus propagating change the components (_push_). Sort of the opposite of the event logic.
+ 
+----
+>
+> **How React Router uses `context`**
+> 
+> React Router v1.0 is essentially a wrapper around **history** which is another library from the same authors that specializes on managing browser history. The Router uses context to expose the active `history` instance, amongst other data, which makes it easy to gain access to essential routing information and to navigate the app programmatically in child components. 
+>
+-----
+
+The aforementioned [List example](https://github.com/ModusCreateOrg/ext-react/tree/master/app/examples/component-data-models/10-list) will serve great to illustrate context usage. Take a look at `ListComponent` for starters. 
+
+```javascript
+import React, { Component, PropTypes } from 'react';
+const { any } = PropTypes;
+
+export default class ListContainer extends Component {
+  static childContextTypes = {
+    filter: any
+  }
+
+  getChildContext() {
+    return {
+      filter: this.state.filter
+    };
+  }
+  
+  //...
+}
+```
+
+This component decides to share the value of `filter` with its child (nested) components. The children will use this information to format results based on filter value - in other words, bold filter content in the filtered-out list items. 
+
+To make context work, we need to define some data types. Yet another _static_ named `childContextTypes` and it works just the same as `propTypes`. For the sake of simplicity we defined it as _any_ type. 
+
 
