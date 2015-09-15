@@ -296,15 +296,14 @@ Context is a way to make data transparent to child components, no matter how dee
 >
 -----
 
-The aforementioned [List example](https://github.com/ModusCreateOrg/ext-react/tree/master/app/examples/component-data-models/10-list) will serve great to illustrate context usage. Take a look at `ListComponent` for starters. 
+The aforementioned [List example](https://github.com/ModusCreateOrg/ext-react/tree/master/app/examples/component-data-models/10-list) will serve great to illustrate context usage. Take a look at `ListContainer` for starters. 
 
 ```javascript
 import React, { Component, PropTypes } from 'react';
-const { any } = PropTypes;
 
 export default class ListContainer extends Component {
   static childContextTypes = {
-    filter: any
+    filter: PropTypes.instanceOf(RegExp)
   }
 
   getChildContext() {
@@ -313,12 +312,50 @@ export default class ListContainer extends Component {
     };
   }
   
+  onFilterChange(ev) {
+    const { value } = ev.target;
+    this.setState({filter: new RegExp(`(${value})`, 'ig')});
+  }
+  
   //...
 }
 ```
 
-This component decides to share the value of `filter` with its child (nested) components. The children will use this information to format results based on filter value - in other words, bold filter content in the filtered-out list items. 
+This component decides to share the value of `filter` with its child components. The children will use this information to format results based on filter value - in other words, bold filter content in the filtered-out list items. 
 
-To make context work, we need to define some data types. Yet another _static_ named `childContextTypes` and it works just the same as `propTypes`. For the sake of simplicity we defined it as _any_ type. 
+To make context work, we need to define some data types. Yet another _static_ named `childContextTypes` and it works just the same as `propTypes`. 
 
+The `onFilterChange()` method sets filter to state as a regular expression. Knowing that, we will make sure to annotate filter type as `PropTypes.instanceOf(RegExp)` - an instance of the `RegExp` constructor. 
 
+As of now, `ListContainer` is able to inform its children of the value of `filter` whenever they request for it. We will observe how a child obtains context values from a parent from within `ListItem`. 
+
+```javascript
+export default class ListItem extends Component {
+  static contextTypes = {
+    filter: PropTypes.instanceOf(RegExp).isRequired
+  }
+  
+  render() {
+    const { text, onClick } = this.props;
+    const { filter } = this.context;
+
+    return (
+      <div className="listitem" onClick={onClick}>{text} ({filter})</div>
+    );
+  }
+}
+```
+
+You will immediately recognize this bit of code. It's almost identical to what we saw in previous cases. While parents define `childContextTypes`, children define `contextTypes`. 
+
+Children can inherit context from multiple parent components. They can also select a subset of all the possible context types, based on the functionality needed. 
+
+`render()` function accessed the value of `filter` through `this.context` object. That object will only have available those properties specified in `contextTypes`. 
+
+Context data follows patterns similar to properties and state. The major difference is that child components need to specify which properties to inherit from an ancestor, no matter how deep the hierarchy. Likewise, ancestors define exactly what context data is shared to the children. 
+
+## Conclusion
+
+These are the basics of properties, state, and context in React components. It is extremely likely that you will use at least one of these data models in every single React component that you write from now on. 
+
+With a little imagination and creativity, you could use properties, state, and/or context to create amazing reusable abstracts, libraries, and reusable components. 
